@@ -369,3 +369,6 @@ td:nth-child(6) { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .mobile-sections { display: flex; flex-wrap: wrap; gap: 7px; }
   .mobile-sections a { display: flex; gap: 6px; align-items: center; min-height: 44px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 8px; color: var(--accent-ink); background: var(--surface); font-size: .83rem; font-weight: 620; }
 }
+
+.nav-link { position: relative; }
+.nav-pending { position: absolute; inset-inline-end: 8px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }

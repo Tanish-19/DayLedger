@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LayoutDashboard, List, CalendarDays, ChartNoAxesCombined, Target, ArrowDownLeft, FileText, Settings, ShieldCheck, Clock3, ChevronRight } from "lucide-react";
 import { Brand } from "./brand";
 import { ExpenseDialog } from "./expense-form";
+import { NavigationStatus } from "./navigation-status";
 import type { Category, Template } from "@/lib/model";
 
 export const sections = [
@@ -23,7 +24,7 @@ export function Shell({ section, viewer, name, categories, templates, children }
   function links(mobile = false) {
     return sections.filter(item => !mobile || "mobile" in item).map(item =>
       <Link className={section === item.key ? "nav-link active" : "nav-link"} prefetch={false} aria-current={section === item.key ? "page" : undefined} href={item.key ? base + "/" + item.key : base} key={item.label}>
-        <item.Icon size={19} strokeWidth={1.8} /><span>{mobile && "mobile" in item ? item.mobile : item.label}</span>
+        <item.Icon size={19} strokeWidth={1.8} /><span>{mobile && "mobile" in item ? item.mobile : item.label}</span><NavigationStatus />
       </Link>);
   }
   return <div className="workspace">

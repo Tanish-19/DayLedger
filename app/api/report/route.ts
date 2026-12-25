@@ -16,7 +16,7 @@ export async function GET(request: Request) {
     return new Response("Choose a valid report format and date range.", { status: 400 });
   }
   try {
-    const ledger = await loadLedger(access.db, access.owner, !viewer, false);
+    const ledger = await loadLedger(access.db, access.owner, { parts: ["expenses", "income", "categories", "budgets"] });
     const report = makeReport(ledger, from, to, kolkataNow().date);
     const body = format === "csv" ? csvReport(report) : await pdfReport(report);
     return new Response(body, { headers: {

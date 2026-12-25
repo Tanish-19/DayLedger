@@ -51,7 +51,7 @@ DAYLEDGER_DEV_SEED=yes npm run seed
 
 ## Deploy to Vercel
 
-1. Create a dedicated GitHub repository containing this project directory as the repository root. Import it in Vercel and select the **Next.js** framework and **Node.js 22.x**. The included configuration places functions in Mumbai. If you already have another Supabase region, choose the closest available pairing for your deployment.
+1. Create a dedicated GitHub repository containing this project directory as the repository root. Import it in Vercel and select the **Next.js** framework and **Node.js 22.x**. The included configuration places functions in Dublin, near DayLedger’s Supabase database in Ireland. If you use a different Supabase region, set the nearest Vercel function region in `vercel.json`.
 2. In the production Supabase project, apply the migration, create the confirmed admin user, and configure password recovery as above. Set **Site URL** to the canonical HTTPS site and add `https://YOUR_DOMAIN/auth/confirm` to the exact redirect allowlist. Leave production seed data disabled.
 3. Set all six variables from the table in **Vercel → Project → Settings → Environment Variables** for Production. Use the same canonical HTTPS origin as `APP_URL`. For preview testing, use a separate Supabase project and the exact preview origin.
 4. Deploy or redeploy. Sign in, enter a test expense, preview a receipt, and open a family link in a separate private browser window. Verify that a CSV and PDF can be downloaded, then rotate the link and confirm the original stops working. Remove the test records.

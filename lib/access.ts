@@ -49,7 +49,7 @@ export async function adminAccess() {
   const db = await sessionClient();
   const { data } = await db.auth.getClaims();
   const owner = data?.claims.sub;
-  return owner === config().adminId ? { owner, db } : null;
+  return owner === config().adminId ? { owner, db, email: data?.claims.email } : null;
 }
 export async function validateViewer(value: unknown) {
   if (!configured() || !token.safeParse(value).success || typeof value !== "string") return null;
